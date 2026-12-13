@@ -1,0 +1,21 @@
+name: reproduce-and-verify
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Figures and tables from shipped aggregate outputs
+        run: |
+          python src/05_figures.py
+          python src/07_tables.py
+          python src/08_supplement.py
+      - name: Verify reported numbers
+        run: |
+          python verify.py
+          python verify.py --selftest

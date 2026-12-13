@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Hearing-care cascade and need-standardised inequity among adults aged 45+ in India: code and aggregate results"
+authors:
+  - family-names: "Siddalingaiah"
+    given-names: "H S"
+    orcid: "https://orcid.org/0000-0002-4771-8285"
+    affiliation: "Department of Community Medicine, Shridevi Institute of Medical Sciences and Research Hospital, Tumakuru, India"
+  - family-names: "Balakrishna"
+    given-names: "Savitha"
+    affiliation: "Department of Otorhinolaryngology, Shridevi Institute of Medical Sciences and Research Hospital, Tumakuru, India"
+repository-code: "https://github.com/hssling/india-hearing-care-cascade"
+license: MIT
+version: "1.0.0"

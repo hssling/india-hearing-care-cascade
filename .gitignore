@@ -1,0 +1,6 @@
+data_raw/*
+!data_raw/README.md
+data_gbd/*.csv
+data_gbd/*.zip
+__pycache__/
+*.log
