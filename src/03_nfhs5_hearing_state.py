@@ -4,10 +4,10 @@ Household-informant report of a 'disability' (severe end). Weighted by hv005."""
 import pyreadstat, numpy as np, pandas as pd
 import os, tempfile, zipfile
 ZIP = os.environ.get("NFHS5_PR_ZIP", "data_raw/IAPR7EDT.zip")          # DHS PR file (durable source; never copied into the repo)
-TMP = os.path.join(tempfile.gettempdir(), "nfhs5_pr")
-F = os.path.join(TMP, "IAPR7EFL.DTA")
-if not os.path.exists(F):                                          # extract once to the system temp folder
-    os.makedirs(TMP, exist_ok=True); zipfile.ZipFile(ZIP).extract("IAPR7EFL.DTA", TMP)
+import atexit, shutil
+TMP = tempfile.mkdtemp(prefix="nfhs5_pr_")                         # private (0700) per-run folder; removed on exit
+atexit.register(shutil.rmtree, TMP, True)
+F = zipfile.ZipFile(ZIP).extract("IAPR7EFL.DTA", TMP)
 OUT = os.environ.get("HC_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + "/" + "outputs/"
 cols = ['hhid', 'hvidx', 'hv024', 'hv005', 'hv104', 'hv105', 'hv270', 'hv025', 'sh31'] + [f'sh33{k}' for k in 'abcd'] + [f'sh33{k}1a' for k in 'abcd']
 d, m = pyreadstat.read_dta(F, usecols=cols, apply_value_formats=False)
